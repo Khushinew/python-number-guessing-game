@@ -1,33 +1,19 @@
-import random
+import random 
 
 secret_number = random.randint(1,100)
 
-flag = 0
-
 def guess():
-    global flag
-    global user_number
-    user_number=int(input("Enter the number:"))
-    
+    return int(input("Enter the number:"))
 
-def logic():
-    
-    if secret_number<user_number:
-        print("The number is samller")
-        
-    elif secret_number>user_number:
+while True:
+    user_number = guess()
+
+    if secret_number > user_number:
         print("The number is bigger")
-        
-        
-    else: 
-        global flag
+    elif secret_number < user_number:
+        print("The number is samller")
+    else:
         print("You found your number")
-        flag = 1
-        
-
-
-while flag==0:
-    guess()
-    logic()
+        break
 
 print("Game Over")
